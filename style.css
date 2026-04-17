@@ -1,0 +1,110 @@
+:root {
+    --bg-dark: #050505;
+    --gold: linear-gradient(to bottom, #fff7ad, #b8951e);
+    --gold-solid: #f1c40f;
+    --silver: #bdc3c7;
+    --blue: #0288d1;
+    --neon-blue: #00e5ff;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0; display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; overflow-x: hidden; user-select: none;
+}
+
+section { display: none; width: 100%; text-align: center; }
+section.active { display: block; }
+
+/* --- LOGO STYLING --- */
+#oim-ftui-logo-small {
+    position: fixed; 
+    top: 20px;
+    left: 30px; 
+    width: 60px; 
+    height: 60px;
+    background-image: url('./assets/LOGO_OIM.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 8px; 
+    z-index: 1000; 
+}
+
+#main-logo-image {
+    width: 550px;  
+    height: 200px; 
+    margin: 0 auto 20px auto; 
+    background-image: url('./assets/LOGO_OIMatrix.png'); /* Ganti LOGO_OIMatrix.png kalo mau pake logo yang sama */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+/* --------------------- */
+
+.title-big { font-size: 4rem; margin-bottom: 5px; letter-spacing: 5px; }
+.subtitle { font-size: 1.2rem; color: var(--silver); letter-spacing: 2px; margin-bottom: 40px; font-family: 'Segoe UI', sans-serif;}
+
+.frame-silver {
+    border: 4px solid var(--neon-blue);
+    border-radius: 15px; padding: 30px;
+    background: radial-gradient(circle, #0a192f 0%, #020813 100%);
+    max-width: 600px; margin: auto;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.gold-text { background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; }
+.yellow-text { color: var(--gold-solid); }
+.rules-text { text-align: left; line-height: 1.8; color: #ccc; font-size: 1.1rem; margin: 20px 0; font-family: 'Segoe UI', Tahoma, sans-serif;}
+.mt-20 { margin-top: 20px; }
+
+/* Tombol & Input */
+input[type="text"] { width: 80%; padding: 15px; font-size: 1.2rem; text-align: center; border-radius: 8px; border: 2px solid var(--neon-blue); background: #112240; color: white; outline: none; font-family: 'Segoe UI', sans-serif;}
+input[type="text"]:focus { border-color: var(--gold-solid); box-shadow: 0 0 10px var(--gold-solid);}
+
+.blue-btn { background: var(--blue); color: white; padding: 12px 35px; border-radius: 8px; border: 2px solid var(--neon-blue); cursor: pointer; font-weight: bold; font-size: 1.1rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; font-family: 'Segoe UI', sans-serif;}
+.blue-btn:hover { background: var(--neon-blue); color: black; box-shadow: 0 0 15px var(--neon-blue); }
+.stop-btn { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-family: 'Segoe UI', sans-serif;}
+.clear-btn { background: #555; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: 10px; font-family: 'Segoe UI', sans-serif;}
+
+/* Area Game */
+.game-header { display: flex; justify-content: space-between; align-items: center; font-size: 1.5rem; border-bottom: 1px solid var(--neon-blue); padding-bottom: 10px; margin-bottom: 20px; font-family: 'Segoe UI', sans-serif; font-weight: bold;}
+
+.crypto-problem {
+    font-size: 3rem; font-weight: bold; letter-spacing: 8px; margin: 30px 0;
+    text-align: right; width: fit-content; margin-left: auto; margin-right: auto;
+}
+.crypto-line { margin: 5px 0; }
+.crypto-result { border-top: 4px solid white; padding-top: 10px; }
+
+/* Grid Input Huruf */
+.input-area h3 { color: var(--gold-solid); text-align: left; border-bottom: 1px solid #333; padding-bottom: 5px; font-family: 'Segoe UI', sans-serif;}
+.letter-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+
+.letter-btn {
+    background: #112240; border: 2px solid var(--silver); color: white;
+    width: 60px; height: 70px; border-radius: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.2s;
+}
+.letter-btn:hover { border-color: var(--neon-blue); background: #1a365d; }
+.letter-name { font-size: 1.5rem; font-weight: bold; }
+.letter-val { font-size: 1rem; color: var(--gold-solid); margin-top: 5px; }
+.letter-btn.filled { border-color: var(--gold-solid); background: rgba(241, 196, 15, 0.1); }
+
+/* Modal Numpad */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; display: flex; justify-content: center; align-items: center; }
+.hidden { display: none !important; }
+.modal-content { background: #0a192f; padding: 30px; border-radius: 15px; border: 2px solid var(--neon-blue); text-align: center; font-family: 'Segoe UI', sans-serif;}
+
+.numpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.numpad-grid button {
+    background: #112240; color: white; border: 1px solid var(--neon-blue); font-size: 1.5rem;
+    padding: 15px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-family: 'Courier New', Courier, monospace; font-weight: bold;
+}
+.numpad-grid button:hover { background: var(--neon-blue); color: black; }
+.numpad-grid button.disabled { opacity: 0.2; cursor: not-allowed; pointer-events: none; border-color: #555;}
+
+.feedback-msg { color: #e74c3c; font-weight: bold; margin-top: 15px; min-height: 20px; font-family: 'Segoe UI', sans-serif;}
+.result-breakdown { text-align: right; width: fit-content; margin: 20px auto; font-size: 2rem; letter-spacing: 5px; line-height: 1.5;}
