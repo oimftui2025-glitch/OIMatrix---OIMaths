@@ -2,7 +2,11 @@ let currentLevel = 1;
 let currentProblem = null;
 let userAnswers = {}; 
 let selectedLetter = null;
-let gameTimer;
+
+let gameTimer; // Timer batas level
+let globalTimerInterval; // Timer batas sesi (10 menit)
+let totalTime = 600; // 10 menit dalam detik
+
 let totalScore = 0;
 let teamName = "Tim Misterius";
 
@@ -22,14 +26,37 @@ function saveNameAndStart() {
     teamName = input;
     currentLevel = 1;
     totalScore = 0;
+    totalTime = 600; // Reset ke 10 menit tiap mulai sesi baru
     
     document.getElementById('score-text').innerText = totalScore;
+    
+    startGlobalTimer(); // Mulai timer 10 menit
     loadLevel();
     showPage('page-game');
 }
 
 // ----------------------------------------------------
-// 2. ENGINE PEMBUAT SOAL (UNLIMITED)
+// 2. GLOBAL TIMER (10 Menit)
+// ----------------------------------------------------
+function startGlobalTimer() {
+    clearInterval(globalTimerInterval);
+    const display = document.getElementById('globalTimerDisplay');
+    
+    display.innerText = formatTime(totalTime);
+    
+    globalTimerInterval = setInterval(() => {
+        totalTime--;
+        display.innerText = formatTime(totalTime);
+        
+        if(totalTime <= 0) {
+            clearInterval(globalTimerInterval);
+            endGame("Waktu Sesi Habis (10 Menit)!");
+        }
+    }, 1000);
+}
+
+// ----------------------------------------------------
+// 3. ENGINE PEMBUAT SOAL (UNLIMITED)
 // ----------------------------------------------------
 function getLevelData(level) {
     const templates = [
@@ -71,12 +98,12 @@ function getLevelData(level) {
         words: [w1, w2], 
         result: r, 
         timeLimit: 300 + (level * 10), 
-        scoreReward: level * 200 // Makin tinggi level, skor reward makin gede
+        scoreReward: level * 200 
     };
 }
 
 // ----------------------------------------------------
-// 3. RENDER GAME & UI
+// 4. RENDER GAME & UI
 // ----------------------------------------------------
 function loadLevel() {
     currentProblem = getLevelData(currentLevel);
@@ -130,7 +157,7 @@ function renderLetterKeys(letters) {
 }
 
 // ----------------------------------------------------
-// 4. SISTEM NUMPAD
+// 5. SISTEM NUMPAD
 // ----------------------------------------------------
 function openNumpad(letter) {
     selectedLetter = letter;
@@ -170,7 +197,7 @@ function clearValue() {
 }
 
 // ----------------------------------------------------
-// 5. PENGECEKAN JAWABAN & GAME OVER SYSTEM
+// 6. PENGECEKAN JAWABAN & GAME OVER SYSTEM
 // ----------------------------------------------------
 function checkAnswer() {
     const feedback = document.getElementById('feedback-msg');
@@ -195,19 +222,17 @@ function checkAnswer() {
     let resultNum = parseInt(resultNumStr);
 
     if(sumWords === resultNum) {
-        // BENAR!
-        clearInterval(gameTimer);
+        clearInterval(gameTimer); // Stop timer level
         totalScore += currentProblem.scoreReward;
         document.getElementById('score-text').innerText = totalScore;
         showWinScreen(currentProblem.words, resultNumStr);
     } else {
-        // SALAH! LANGSUNG GAME OVER (Biar greget)
         endGame("Jawaban Salah / Kalkulasi Melenceng");
     }
 }
 
 // ----------------------------------------------------
-// 6. TIMER & KONTROL AKHIR
+// 7. TIMER & KONTROL AKHIR
 // ----------------------------------------------------
 function runTimer(seconds) {
     clearInterval(gameTimer);
@@ -220,7 +245,7 @@ function runTimer(seconds) {
         display.innerText = formatTime(time);
         
         if(time <= 0) {
-            endGame("Waktu Habis (Time's Up!)");
+            endGame("Waktu Level Habis (Time's Up!)");
         }
     }, 1000);
 }
@@ -252,9 +277,9 @@ function nextLevel() {
 
 // FUNGSI GAME OVER UTAMA
 function endGame(reason) {
-    clearInterval(gameTimer);
+    clearInterval(gameTimer); // Stop timer level
+    clearInterval(globalTimerInterval); // Stop timer 10 menit
     
-    // Set data ke HTML
     document.getElementById('final-team-name').innerText = teamName;
     document.getElementById('final-level').innerText = currentLevel;
     document.getElementById('final-score').innerText = totalScore;
