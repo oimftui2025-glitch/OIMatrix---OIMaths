@@ -26,7 +26,7 @@
                 <p>2. Angka awal sebuah kata <strong>TIDAK BOLEH nol (0)</strong>.</p>
                 <p>3. Huruf berbeda = Angka berbeda. Tidak boleh ada yang kembar!</p>
                 <p>4. Temukan minimal 1 kombinasi angka yang membuat penjumlahan benar.</p>
-                <p>5. Waktu terbatas! Jika waktu habis, salah menjawab, atau menyerah, GAME OVER.</p>
+                <p>5. Waktu SESI TOTAL adalah <strong>10 MENIT</strong>. Jika waktu habis, salah menjawab, atau menyerah, GAME OVER.</p>
             </div>
             <button class="blue-btn mt-20" onclick="showPage('page-nama')">LANJUT</button>
         </div>
@@ -47,7 +47,12 @@
             <div class="game-header">
                 <div id="level-indicator">Lvl: <span class="gold-text" id="lvl-text">1</span></div>
                 <div id="score-indicator" style="font-size: 1.2rem; color: #ccc;">Score: <span class="gold-text" id="score-text">0</span></div>
-                <div id="timerDisplay">03:00</div>
+                <div id="timerDisplay" style="color: #e74c3c;">03:00</div>
+            </div>
+
+            <div class="global-timer-area">
+                <span style="font-size: 0.8rem; color: #aaa;">SISA WAKTU SESI TOTAL:</span><br>
+                <span id="globalTimerDisplay" class="yellow-text" style="font-size: 1.8rem; font-family: 'Courier New', monospace; font-weight: bold;">10:00</span>
             </div>
 
             <div class="crypto-problem" id="problem-area">
